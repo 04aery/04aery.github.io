@@ -59,12 +59,32 @@ footer{padding:48px 0 56px;color:var(--muted);font:500 13px var(--mono)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .kpi{font:500 13px/1.5 var(--mono);color:var(--pass);margin-top:14px}
+/* how I think */
+.think-lead{font:700 clamp(20px,3.2vw,28px)/1.2 var(--mono);letter-spacing:-.02em;margin-bottom:10px}
+.think-sub{color:var(--muted);font-size:15px;max-width:560px;margin-bottom:34px}
+.think-lead span{color:var(--pass)}
+.think{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.think-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 32px 34px;overflow:hidden;transition:border-color .2s ease,transform .2s ease}
+.think-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--pass),transparent 70%);opacity:.55}
+.think-card:hover{border-color:var(--pass);transform:translateY(-3px)}
+.think-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.think-icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);color:var(--pass)}
+.think-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.think-num{font:700 34px/1 var(--mono);color:var(--line);letter-spacing:-.02em;transition:color .2s ease}
+.think-card:hover .think-num{color:rgba(61,220,151,.45)}
+.think-card p{color:var(--text);font-size:16px;line-height:1.75}
 @media(max-width:720px){
   .pair{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr;gap:28px}
   .photo{order:-1;width:150px;height:150px;font-size:42px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .skills{grid-template-columns:1fr}
+  .think{grid-template-columns:1fr}
+  .think-card{padding:30px 24px 28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .think-card,.think-num{transition:none}
+  .think-card:hover{transform:none}
 }
 </style>
 </head>
@@ -102,8 +122,57 @@ footer{padding:48px 0 56px;color:var(--muted);font:500 13px var(--mono)}
   <p class="intro">I’m Harshita, a QA engineer who spent nine months testing functionality, UI, APIs and databases in a law-firm business-services environment, and who tests AI applications for accuracy, consistency and clarity. I like edge cases, clear bug reports, and checking every output, human or machine.</p>
 </section>
 
+<section id="how-i-think">
+  <h2><b>03</b> / how I think</h2>
+  <p class="think-lead">Not your traditional <span>QA.</span></p>
+  <p class="think-sub">I like being involved in the product quality beyond just basic testing.</p>
+  <div class="think">
+
+    <div class="think-card">
+      <div class="think-top">
+        <div class="think-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 4.8"/></svg>
+        </div>
+        <span class="think-num">01</span>
+      </div>
+      <p>I try to understand who the application is being built for, what those users need, and how they might use it. I also explore similar applications to understand user expectations.</p>
+    </div>
+
+    <div class="think-card">
+      <div class="think-top">
+        <div class="think-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        </div>
+        <span class="think-num">02</span>
+      </div>
+      <p>I look beyond whether a feature simply works. I consider what the application should achieve for its users, what they might expect from it, and what would make the experience useful.</p>
+    </div>
+
+    <div class="think-card">
+      <div class="think-top">
+        <div class="think-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>
+        </div>
+        <span class="think-num">03</span>
+      </div>
+      <p>I use what I’ve learned to create test scenarios that cover not just the basic requirements, but also how the application should behave in real-world use.</p>
+    </div>
+
+    <div class="think-card">
+      <div class="think-top">
+        <div class="think-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+        </div>
+        <span class="think-num">04</span>
+      </div>
+      <p>I check that the expected functionality works and the overall experience is smooth. Even after launch, I pay attention to feedback and look for ways to improve the application’s quality.</p>
+    </div>
+
+  </div>
+</section>
+
 <section>
-  <h2><b>03</b> / experience</h2>
+  <h2><b>04</b> / experience</h2>
   <div class="card">
     <h3>QA Analyst (Apprentice), Clifford Chance Business Services</h3>
     <p class="meta">Feb 2026 – Oct 2026 · NAPS, Government of India</p>
@@ -121,7 +190,7 @@ footer{padding:48px 0 56px;color:var(--muted);font:500 13px var(--mono)}
 </section>
 
 <section>
-  <h2><b>04</b> / skills</h2>
+  <h2><b>05</b> / skills</h2>
   <div class="skills">
     <div class="group card"><h3>Testing</h3><div class="chips"><span class="chip">Manual</span><span class="chip">Functional</span><span class="chip">Regression</span><span class="chip">Cross-browser</span><span class="chip">Accessibility</span><span class="chip">Test case design</span></div></div>
     <div class="group card"><h3>API &amp; data</h3><div class="chips"><span class="chip">Postman</span><span class="chip">SQL</span><span class="chip">DB verification</span></div></div>
@@ -132,7 +201,7 @@ footer{padding:48px 0 56px;color:var(--muted);font:500 13px var(--mono)}
 </section>
 
 <section>
-  <h2><b>05</b> / projects</h2>
+  <h2><b>06</b> / projects</h2>
   <div class="pair">
     <div class="card">
       <h3>Test case generation agent</h3>
@@ -156,7 +225,7 @@ footer{padding:48px 0 56px;color:var(--muted);font:500 13px var(--mono)}
 </section>
 
 <section>
-  <h2><b>06</b> / education</h2>
+  <h2><b>07</b> / education</h2>
   <div class="card">
     <h3>Manav Rachna University</h3>
     <p class="meta">B.Tech, Computer Science · 2022 – 2026 · 8.72 CGPA</p>
@@ -164,7 +233,7 @@ footer{padding:48px 0 56px;color:var(--muted);font:500 13px var(--mono)}
 </section>
 
 <section id="contact">
-  <h2><b>07</b> / contact</h2>
+  <h2><b>08</b> / contact</h2>
   <p>Hiring for QA or testing? Let’s talk.</p>
   <div class="links" style="margin-top:14px">
     <a class="btn fill" href="mailto:aeryharshita61@gmail.com">aeryharshita61@gmail.com</a>
